@@ -1,0 +1,5 @@
+mujoco==4.2.0
+mink==1.4.0
+daqp==0.12.1
+numpy==2.5.5
+opencv-contrib-python==5.1.0.95

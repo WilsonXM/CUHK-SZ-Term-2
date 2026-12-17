@@ -1,0 +1,10 @@
+/logs/
+/.venv/
+__pycache__/
+*.py[cod]
+/.vscode/
+/.idea/
+/third_party/*.zip
+
+# UR5e uses Wavefront OBJ meshes, including on systems that ignore *.obj.
+!third_party/universal_robots_ur5e/assets/*.obj
