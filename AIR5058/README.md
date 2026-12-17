@@ -6,25 +6,26 @@ The transfer depends on physical contact. The left gripper releases only after a
 
 ## Quick start
 
-**Tested on Windows with Python 3.13.5 and MuJoCo 4.2.0.** Use a graphics environment that supports OpenGL. The camera renders images even when the viewer is closed.
+**Tested on Windows with Python 3.13.5 and MuJoCo 4.2.0.** The source package includes the robot models, meshes, and camera marker. OpenGL support is required even without the viewer because the simulation renders camera images.
 
 ### First run
 
-Clone the repository using a GitHub SSH key, then install the pinned dependencies in a virtual environment. Run these commands in PowerShell.
+1. If the source files came in a ZIP archive, extract the entire archive. Keep the folders together.
+2. Open PowerShell in the folder containing `run.cmd`, `requirements.txt`, and this README. Run all commands below from that folder.
+3. Check that `python --version` reports Python 3.13.x. If your Windows Python launcher manages several versions, use `py -3.13` in place of `python` in the first command.
+4. Create a local virtual environment, install the dependencies, and launch the simulation.
 
 ```powershell
-git clone git@github.com:WilsonXM/CUHK-SZ-Term-2.git
-Set-Location .\CUHK-SZ-Term-2\AIR5058
-py -3.13 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\run.cmd
 ```
 
-If you already have the project, open PowerShell in the folder containing `run.cmd` and start at the third command. All examples below use that folder as the working directory.
+The first installation may need internet access to download Python packages. Once installed, the simulation runs locally without a network connection. No environment activation is required.
 
 ### Run another trial
 
-Double-click [run.cmd](run.cmd) or use one of these commands. The launcher checks for Python in the project's `.venv`, then the parent folder's `.venv`, then the system `PATH`.
+Double-click [run.cmd](run.cmd) or use one of these commands. The launcher automatically uses the `.venv` created in this folder.
 
 ```powershell
 # Watch a standard trial.
@@ -58,33 +59,32 @@ $batch = Get-Date -Format yyyyMMdd_HHmmss
 ## Folder structure
 
 ```text
-CUHK-SZ-Term-2/
-└── AIR5058/
-    ├── README.md
-    ├── .gitignore
-    ├── requirements.txt
-    ├── run.cmd
-    ├── tools/
-    │   ├── dual_ur5e_with_gripper_camera.py
-    │   ├── aruco_pose_estimation.py
-    │   ├── control.py
-    │   └── handover.py
-    ├── models/
-    │   ├── dual_ur5e_with_gripper_camera.xml
-    │   └── aruco.png
-    ├── third_party/
-    │   ├── universal_robots_ur5e/
-    │   │   ├── ur5e_with_gripper.xml
-    │   │   ├── assets/                    (20 OBJ meshes)
-    │   │   └── LICENSE
-    │   └── robotiq_2f85/
-    │       ├── 2f85.xml
-    │       ├── assets/                    (8 STL meshes)
-    │       └── LICENSE
-    └── logs/
-        └── <experiment>/
-            ├── log_<seed>.csv
-            └── result_<seed>.json
+AIR5058/
+├── README.md
+├── .gitignore
+├── requirements.txt
+├── run.cmd
+├── tools/
+│   ├── dual_ur5e_with_gripper_camera.py
+│   ├── aruco_pose_estimation.py
+│   ├── control.py
+│   └── handover.py
+├── models/
+│   ├── dual_ur5e_with_gripper_camera.xml
+│   └── aruco.png
+├── third_party/
+│   ├── universal_robots_ur5e/
+│   │   ├── ur5e_with_gripper.xml
+│   │   ├── assets/                    (20 OBJ meshes)
+│   │   └── LICENSE
+│   └── robotiq_2f85/
+│       ├── 2f85.xml
+│       ├── assets/                    (8 STL meshes)
+│       └── LICENSE
+└── logs/
+    └── <experiment>/
+        ├── log_<seed>.csv
+        └── result_<seed>.json
 ```
 
 ## File guide
@@ -96,7 +96,7 @@ CUHK-SZ-Term-2/
 | [README.md](README.md) | Setup, trial settings, file references, and results. |
 | [run.cmd](run.cmd) | Starts the Windows viewer and forwards command-line options to Python. |
 | [requirements.txt](requirements.txt) | Pins MuJoCo, Mink, DAQP, NumPy, and OpenCV Contrib. |
-| [.gitignore](.gitignore) | Excludes local environments, caches, editor settings, and dependency archives. Keeps robot meshes and experiment logs available to Git. |
+| [.gitignore](.gitignore) | Excludes local environments, caches, editor settings, and dependency archives. This file is optional for running the simulation. |
 | [dual_ur5e_with_gripper_camera.py](tools/dual_ur5e_with_gripper_camera.py) | Loads the scene, samples poses and disturbances, runs the simulation loop, and saves results. |
 | [aruco_pose_estimation.py](tools/aruco_pose_estimation.py) | Detects the ArUco marker in the overhead camera image and estimates the initial block pose using the known marker plane. |
 | [control.py](tools/control.py) | Solves inverse kinematics with Mink and DAQP, commands joints and grippers, and counts finger contacts. |
@@ -166,7 +166,7 @@ Each trial writes two files under [logs/](logs/).
 | `log_<seed>.csv` | Samples every 0.1 seconds and at phase transitions. Includes time, phase, block and gripper positions, yaw, contact counts, gripper commands, tracking errors, and disturbance flags. |
 | `result_<seed>.json` | Records the outcome, seed, sampled poses, simulation time, final position error, and fault settings. Current runs also record the handover height and duration of stable shared contact. |
 
-Positions and distances use meters, time uses seconds, and measured angles use radians. The `yaw_deg` fields inside `uniform_pose_half_ranges` use degrees. Check `fault_triggered` to see whether a scheduled release occurred. Recorded `csv_log` values point to the original machine. After cloning, open the CSV with the matching seed in the same directory.
+Positions and distances use meters, time uses seconds, and measured angles use radians. The `yaw_deg` fields inside `uniform_pose_half_ranges` use degrees. Check `fault_triggered` to see whether a scheduled release occurred. The included results store the original computer's absolute path in `csv_log`. To view a recorded trajectory locally, open the CSV with the matching seed next to its JSON file.
 
 ### Included experiments
 
