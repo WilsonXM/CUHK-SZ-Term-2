@@ -1,0 +1,111 @@
+{
+  "parameters": {
+    "object": {
+      "xy_m": 0.07,
+      "yaw_deg": 25.0
+    },
+    "target": {
+      "xy_m": 0.05,
+      "yaw_deg": 20.0
+    }
+  },
+  "default_noise": {
+    "position_m": 0.001,
+    "yaw_rad": 0.002
+  },
+  "baseline": {
+    "folder": "expanded_20261217_163651",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "dropout_per_sample": 0.0,
+    "fault_per_trial": 0.0,
+    "total": 10,
+    "successes": 10,
+    "triggered_faults": 0,
+    "mean_error_mm_success": 2.768,
+    "mean_sim_seconds_success": 15.511,
+    "failures": []
+  },
+  "combined": {
+    "folder": "disturbed_20261217_163707",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "dropout_per_sample": 0.2,
+    "fault_per_trial": 0.2,
+    "total": 10,
+    "successes": 8,
+    "triggered_faults": 2,
+    "mean_error_mm_success": 2.717,
+    "mean_sim_seconds_success": 15.51,
+    "failures": [
+      {
+        "seed": 2,
+        "reason": "FAILED_GRASP_FAULT",
+        "stage": "PLACE",
+        "time_s": 12.828
+      },
+      {
+        "seed": 7,
+        "reason": "FAILED_GRASP_FAULT",
+        "stage": "HANDOVER",
+        "time_s": 5.636
+      }
+    ]
+  },
+  "dropout_only_matched": {
+    "folder": "dropout_control_20261217_163747",
+    "seeds": [
+      2,
+      7
+    ],
+    "dropout_per_sample": 0.2,
+    "fault_per_trial": 0.0,
+    "total": 2,
+    "successes": 2,
+    "triggered_faults": 0,
+    "mean_error_mm_success": 2.775,
+    "mean_sim_seconds_success": 15.564,
+    "failures": []
+  },
+  "total_visual_loss": {
+    "folder": "full_loss",
+    "seeds": [
+      0
+    ],
+    "dropout_per_sample": 1.0,
+    "fault_per_trial": 0.0,
+    "total": 1,
+    "successes": 0,
+    "triggered_faults": 0,
+    "mean_error_mm_success": null,
+    "mean_sim_seconds_success": null,
+    "failures": [
+      {
+        "seed": 0,
+        "reason": "FAILED_DETECTION",
+        "stage": "DETECTION",
+        "time_s": 1.0
+      }
+    ]
+  }
+}

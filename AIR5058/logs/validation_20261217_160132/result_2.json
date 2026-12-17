@@ -1,0 +1,36 @@
+{
+  "seed": 2,
+  "FINISH": true,
+  "final_condition": "FINISH",
+  "simulation_time": 15.450000000001829,
+  "initial_position": [
+    -0.26,
+    -0.17,
+    0.792
+  ],
+  "initial_yaw": -0.05,
+  "target_position": [
+    0.13999999999999999,
+    0.0,
+    0.792
+  ],
+  "target_yaw": 0.08,
+  "final_position": [
+    0.1415054387972675,
+    -9.570006202612119e-05,
+    0.7898922445797846
+  ],
+  "final_error": 0.0025919369949205487,
+  "position_noise": 0.001,
+  "yaw_noise": 0.002,
+  "dropout_prob": 0.0,
+  "fault_prob": 0.0,
+  "fault_enabled": false,
+  "fault_condition": "HANDOVER",
+  "fault_triggered": false,
+  "dual_grip_seconds": 0.20000000000000015,
+  "max_weak_grip_seconds": 0.0,
+  "handover_height": 0.9378726424792055,
+  "csv_log": "D:\\Document\\Subjects\\MAIR\\eai\\AIR5058\\AIR5058\\logs\\validation_20261217_160132\\log_2.csv",
+  "last_phase": "RETURN_RIGHT"
+}

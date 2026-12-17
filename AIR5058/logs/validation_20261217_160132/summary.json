@@ -1,0 +1,22 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "successes": 10,
+  "mean_error_mm": 2.766638252269745,
+  "max_error_mm": 3.514354298385328,
+  "mean_sim_seconds": 15.430600000001823,
+  "min_dual_grip_seconds": 0.20000000000000015,
+  "max_weak_grip_seconds": 0.002,
+  "dropout_prob": 0,
+  "fault_prob": 0
+}

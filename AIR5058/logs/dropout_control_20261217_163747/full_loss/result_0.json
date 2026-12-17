@@ -1,0 +1,46 @@
+{
+  "seed": 0,
+  "uniform_pose_half_ranges": {
+    "object": {
+      "xy_m": 0.07,
+      "yaw_deg": 25.0
+    },
+    "target": {
+      "xy_m": 0.05,
+      "yaw_deg": 20.0
+    }
+  },
+  "FINISH": false,
+  "final_condition": "FAILED_DETECTION",
+  "simulation_time": 1.0000000000000007,
+  "initial_position": [
+    -0.2508253637749964,
+    -0.19222986007305817,
+    0.792
+  ],
+  "initial_yaw": -0.4005761680570172,
+  "target_position": [
+    0.10165276355285291,
+    0.031327023920027244,
+    0.792
+  ],
+  "target_yaw": 0.2881577531786455,
+  "final_position": [
+    -0.2508251767159867,
+    -0.1922295408801445,
+    0.7898922445797844
+  ],
+  "final_error": 0.41739990258064086,
+  "position_noise": 0.001,
+  "yaw_noise": 0.002,
+  "dropout_prob": 1.0,
+  "fault_prob": 0.0,
+  "fault_enabled": false,
+  "fault_condition": "PLACE",
+  "fault_triggered": false,
+  "dual_grip_seconds": 0.0,
+  "max_weak_grip_seconds": 0.0,
+  "handover_height": null,
+  "csv_log": "D:\\Document\\Subjects\\MAIR\\eai\\AIR5058\\AIR5058\\logs\\dropout_control_20261217_163747\\full_loss\\log_0.csv",
+  "last_phase": "DETECTION"
+}

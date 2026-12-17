@@ -1,0 +1,1 @@
+time,condition,object_x,object_y,object_z,object_yaw,left_x,left_y,left_z,right_x,right_y,right_z,dropout,has_fault,left_contacts,right_contacts,left_closed,right_closed,left_error,right_error

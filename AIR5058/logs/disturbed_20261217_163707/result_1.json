@@ -1,0 +1,46 @@
+{
+  "seed": 1,
+  "uniform_pose_half_ranges": {
+    "object": {
+      "xy_m": 0.07,
+      "yaw_deg": 25.0
+    },
+    "target": {
+      "xy_m": 0.05,
+      "yaw_deg": 20.0
+    }
+  },
+  "FINISH": true,
+  "final_condition": "FINISH",
+  "simulation_time": 15.330000000001789,
+  "initial_position": [
+    -0.2683449725419641,
+    -0.09693508251436905,
+    0.792
+  ],
+  "initial_yaw": -0.3105293184807071,
+  "target_position": [
+    0.1948649447137244,
+    -0.018816854798951455,
+    0.792
+  ],
+  "target_yaw": -0.05352823658497741,
+  "final_position": [
+    0.19578503397812727,
+    -0.018762753210478537,
+    0.7898922445797845
+  ],
+  "final_error": 0.002300461724913684,
+  "position_noise": 0.001,
+  "yaw_noise": 0.002,
+  "dropout_prob": 0.2,
+  "fault_prob": 0.2,
+  "fault_enabled": false,
+  "fault_condition": "PICK_UP",
+  "fault_triggered": false,
+  "dual_grip_seconds": 0.20000000000000015,
+  "max_weak_grip_seconds": 0.002,
+  "handover_height": 0.9388879720022039,
+  "csv_log": "D:\\Document\\Subjects\\MAIR\\eai\\AIR5058\\AIR5058\\logs\\disturbed_20261217_163707\\log_1.csv",
+  "last_phase": "RETURN_RIGHT"
+}
